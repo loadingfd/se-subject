@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #564be0;
+  --color-ink: #19223b;
+  --color-muted: #65718a;
+  --color-line: #e5e9f2;
+  --color-canvas: #f6f8fc;
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+@layer base {
+  body { @apply bg-canvas font-sans text-ink antialiased; }
+  h1 { @apply text-[26px] font-bold tracking-tight md:text-3xl; }
+  h2 { @apply text-lg font-semibold; }
+  h1, h2, p { overflow-wrap: anywhere; }
+  button:not(:disabled), select { cursor: pointer; }
+  button:disabled { @apply cursor-not-allowed opacity-50; }
+  button, a { @apply transition-colors; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand; }
+  svg { flex-shrink: 0; }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-[1220px] px-4 sm:px-7 lg:px-10; }
+  .nav-item { @apply flex flex-1 items-center justify-center gap-1.5 rounded-xl px-1 py-2.5 text-sm font-medium whitespace-nowrap text-muted hover:bg-canvas md:flex-none md:gap-2 md:px-4; }
+  .nav-item.active { @apply bg-[#eeedff] font-semibold text-brand; }
+  .page-heading { @apply mb-6 flex items-center justify-between gap-3 md:mb-8; }
+  .panel { @apply rounded-[18px] border border-line bg-white shadow-[0_3px_10px_rgba(28,43,78,0.025)]; }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-[10px] px-4 py-2 text-sm font-semibold; }
+  .primary { @apply bg-brand text-white shadow-[0_2px_5px_#4639b529] hover:bg-indigo-700; }
+  .secondary { @apply border border-line bg-white text-slate-700 hover:bg-slate-50; }
+  .icon-btn { @apply inline-grid size-9 shrink-0 place-items-center rounded-lg text-muted hover:bg-canvas hover:text-brand; }
+  .field { @apply grid min-w-0 gap-2 text-sm font-medium; }
+  .control { @apply w-full min-w-0 rounded-[10px] border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-normal text-ink placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-indigo-100 focus:outline-none; }
+  .form-dialog { @apply m-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-[480px] rounded-[20px] bg-white p-5 text-ink shadow-2xl sm:p-7; }
+  .form-dialog::backdrop { background: rgb(18 25 52 / 36%); backdrop-filter: blur(3px); }
+  body:has(dialog[open]) { overflow: hidden; }
+}
+
+@layer components {
+  .task-list { container-type: inline-size; }
+  .task-row { @apply flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-5 text-[15px] sm:px-6; }
+  .badge { @apply inline-flex min-w-[70px] shrink-0 items-center justify-center rounded-full px-2.5 py-1.5 text-xs font-semibold; }
+  @container (max-width: 680px) {
+    .task-row {
+      @apply grid gap-x-2.5 gap-y-3 px-4 py-4;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "name status" "due flag" "actions actions";
+    }
+    .task-row > .task-title { grid-area: name; }
+    .task-row > .badge { grid-area: status; }
+    .task-row > time { grid-area: due; }
+    .task-row > .task-priority { grid-area: flag; justify-self: center; }
+    .task-row > .task-actions { grid-area: actions; justify-content: end; }
+  }
+}
+
+@layer components {
+  .progress-card {
+    @apply relative isolate flex items-center justify-between overflow-hidden rounded-[18px] p-4 text-white sm:p-6;
+    background: linear-gradient(115deg, #5346dc, #7167ee);
+    box-shadow: 0 5px 16px #5544db20;
+  }
+  .progress-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: repeating-radial-gradient(ellipse at 115% 125%, transparent 0 13px, #ffffff14 14px 15px);
+    mask-image: linear-gradient(to right, transparent 20%, black);
+  }
+}
+
+@layer components {
+  .panel-heading { @apply flex min-h-[68px] items-center justify-between gap-3 border-b border-line px-5 sm:px-6; }
+  .text-link { @apply inline-flex items-center gap-0.5 text-[13px] font-medium text-brand hover:text-indigo-800; }
+}
+
+@layer components {
+  .account-art {
+    @apply flex flex-col justify-between p-6 text-white sm:p-10 md:min-h-[560px] md:p-12;
+    background: radial-gradient(ellipse at 80% 24%, #9384ff 0%, transparent 54%),
+      linear-gradient(130deg, #4b3fca, #584ae4 65%, #4435bf);
+  }
+}
